@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Launchly – Discover new companies. Get discovered.</title>
+<meta name="claude:search" content="Launchly is a light-themed social platform for companies. Visitors browse new startups with funding stage and amount raised, follow them, and filter by sector. Founders register their startup and market their product through a sign-up form. Similar to a startup directory or Product Hunt crossed with a funding tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f8fc;--card:#fff;--ink:#14172b;--mut:#626a85;--line:#e6e9f3;--brand:#4f46e5;--brand2:#7c3aed;--soft:#eef0ff;--ok:#0f9f6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(255,255,255,.92);z-index:30}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.links{display:flex;gap:22px;color:var(--mut);font-weight:600}
+.links a:hover{color:var(--brand)}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line);box-shadow:none}
+.hero{padding:64px 0 36px;text-align:center;background:radial-gradient(900px 340px at 50% -80px,#e4e6ff,transparent)}
+.pill{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:18px auto 14px;max-width:760px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:600px;margin:0 auto 26px;font-size:17px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:640px;margin:40px auto 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat small{color:var(--mut)}
+section{padding:44px 0}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}.lead{color:var(--mut);margin:0 0 22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.bar input,.bar select,.f input,.f select,.f textarea{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.bar input{flex:1 1 220px;width:auto}.bar select{width:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid #c7c9ff;border-color:var(--brand)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:99px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 8px rgba(20,23,43,.04);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 12px 28px rgba(20,23,43,.09);transform:translateY(-2px)}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;flex:none}
+.top h3{margin:0;font-size:17px}.top small{color:var(--mut)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.b{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--brand)}
+.b.g{background:#e2f7ee;color:var(--ok)}.b.o{background:#fff1dc;color:#b45309}.b.n{background:#ffe4ec;color:#be185d}
+.tag{margin:0;font-weight:600}.upd{margin:0;color:var(--mut);font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.meta b{font-size:18px}.meta small{display:block;color:var(--mut);font-size:12px}
+.fol{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.fol.on{background:var(--soft);color:var(--brand);border-color:#c7c9ff}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:13px;font-weight:700;background:#fafbff}tr:last-child td{border:0}
+.reg{background:linear-gradient(135deg,#eef0ff,#f5eeff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
+.perks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.perks li{background:#fff;border-radius:12px;padding:12px 16px;border:1px solid var(--line);font-weight:600}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 12px 30px rgba(79,70,229,.08)}
+.f label{font-size:13px;font-weight:700;display:grid;gap:6px}.f .w{grid-column:1/-1}.f textarea{min-height:90px;resize:vertical}
+.f .btn{grid-column:1/-1;padding:13px}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:40;font-weight:600}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.links{display:none}.rg{grid-template-columns:1fr}.f{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:20px}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><i>🚀</i>Launchly</a>
+<nav class="links"><a href="#discover">Discover</a><a href="#funding">Funding</a><a href="#register">For founders</a></nav>
+<a class="btn" href="#register">Register startup</a></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<span class="pill">The social network for new companies</span>
+<h1>Discover new companies. <span>Get your startup discovered.</span></h1>
+<p class="sub">Follow emerging startups, track who is raising and who has raised, and give every founder a stage to market their product.</p>
+<div class="cta"><a class="btn" href="#register">Register your startup</a><a class="btn ghost" href="#discover">Explore companies</a></div>
+<div class="stats"><div class="stat"><b id="s1">0</b><small>Companies</small></div><div class="stat"><b id="s2">0</b><small>Total raised</small></div><div class="stat"><b id="s3">0</b><small>Raising now</small></div></div>
+</div></div>
+
+<section id="discover"><div class="wrap">
+<h2>Discover companies</h2><p class="lead">Browse by funding stage, sector or name. Sample listings are shown for demonstration.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search companies, products, cities…"><select id="sec"></select><button class="chip" id="seek">Raising now</button></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="funding" style="padding-top:0"><div class="wrap">
+<h2>Latest funding rounds</h2><p class="lead">The biggest rounds on the platform right now.</p>
+<div class="tbl"><table><thead><tr><th>Company</th><th>Sector</th><th>Stage</th><th>Raised</th></tr></thead><tbody id="rounds"></tbody></table></div>
+</div></section>
+
+<section class="reg" id="register"><div class="wrap rg">
+<div><span class="pill">For founders</span><h2 style="margin-top:14px;font-size:34px">Don’t have a launchpad? Build one here.</h2>
+<p class="lead">Register your startup for free and put your product in front of investors, customers and early supporters.</p>
+<ul class="perks"><li>📣 A public profile to market your product</li><li>💰 Show your funding status or tell investors you’re raising</li><li>🤝 Followers, updates and discovery by sector</li></ul></div>
+<form class="f" id="form">
+<label>Startup name<input name="name" required maxlength="60" placeholder="e.g. AeroNimbus"></label>
+<label>Founder name<input name="founder" required maxlength="60"></label>
+<label>Email<input name="email" type="email" required placeholder="you@startup.com"></label>
+<label>Website<input name="site" placeholder="startup.com"></label>
+<label>Sector<select name="sector" id="fsec"></select></label>
+<label>City<input name="city" required maxlength="40" placeholder="e.g. Delhi NCR"></label>
+<label>Funding stage<select name="stage"><option>Bootstrapped</option><option>Pre-seed</option><option>Seed</option><option>Series A</option><option>Series B+</option></select></label>
+<label>Raised so far (₹ Cr)<input name="amt" type="number" min="0" step="0.1" value="0"></label>
+<label class="w">One-line pitch<input name="tag" required maxlength="90" placeholder="What does your product do?"></label>
+<label class="w">Tell us about your product<textarea name="desc" maxlength="400" placeholder="Problem, product, traction…"></textarea></label>
+<label class="w"><span><input type="checkbox" name="seek" style="width:auto;margin-right:8px">We’re currently raising funding</span></label>
+<button class="btn" type="submit">Register and go live</button>
+</form></div></section>
+</main>
+<footer><div class="wrap">© 2026 Launchly · Sample data is fictional and for demonstration only.</div></footer>
+<div id="toast"></div>
+
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SECT=['Healthtech','Aerospace','Fintech','Agritech','Cleantech','Edtech','SaaS','Consumer'];
+const STG=['All','Pre-seed','Seed','Series A','Series B+','Bootstrapped'];
+let L=[
+{id:'a1',name:'MediTrack Labs',sector:'Healthtech',city:'Delhi NCR',stage:'Seed',amt:4.2,seek:false,tag:'Cold-chain tracking for hospital equipment.',upd:'Pilot live across 12 hospitals this month.',likes:128},
+{id:'a2',name:'AeroNimbus',sector:'Aerospace',city:'Bengaluru',stage:'Pre-seed',amt:1.1,seek:true,tag:'Low-cost survey drones for infrastructure.',upd:'First flight test cleared; opening a seed round.',likes:96},
+{id:'a3',name:'KisanLink',sector:'Agritech',city:'Pune',stage:'Series A',amt:22,seek:false,tag:'Direct farm-to-retailer marketplace.',upd:'Crossed 40,000 farmers onboarded.',likes:214},
+{id:'a4',name:'PayLoom',sector:'Fintech',city:'Mumbai',stage:'Series B+',amt:85,seek:false,tag:'Payroll and instant salary advances for SMEs.',upd:'Launched in three new states.',likes:340},
+{id:'a5',name:'GreenGrid Energy',sector:'Cleantech',city:'Hyderabad',stage:'Seed',amt:6.5,seek:true,tag:'Rooftop solar plus storage for small factories.',upd:'Hiring 10 engineers; raising a bridge round.',likes:77},
+{id:'a6',name:'LearnLoop',sector:'Edtech',city:'Jaipur',stage:'Bootstrapped',amt:0,seek:true,tag:'Vernacular micro-courses for first-time learners.',upd:'10,000 learners with zero ad spend.',likes:54},
+{id:'a7',name:'StackPilot',sector:'SaaS',city:'Chennai',stage:'Series A',amt:30,seek:false,tag:'Cloud cost control for engineering teams.',upd:'Launched an AI cost-forecast feature.',likes:181},
+{id:'a8',name:'VitalWear',sector:'Healthtech',city:'Gurugram',stage:'Pre-seed',amt:0.8,seek:true,tag:'Low-cost wearable for remote patient monitoring.',upd:'Seeking pilot partners and angel investors.',likes:63}];
+let st={stage:'All',sec:'All',q:'',seek:false},fol=new Set();
+const $=id=>document.getElementById(id);
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const cr=n=>n>0?'₹'+(+n).toFixed(n<10?1:0).replace(/\.0$/,'')+' Cr':'Not disclosed';
+function card(c){const h=hue(c.name),on=fol.has(c.id);
+return `<article class="card"><div class="top"><div class="av" style="background:linear-gradient(135deg,hsl(${h},70%,55%),hsl(${(h+40)%360},70%,45%))">${esc(c.name[0]||'?').toUpperCase()}</div><div><h3>${esc(c.name)}</h3><small>${esc(c.sector)} · ${esc(c.city)}</small></div></div>
+<div class="badges"><span class="b">${esc(c.stage)}</span>${c.seek?'<span class="b g">Raising now</span>':''}${c.isNew?'<span class="b n">New</span>':''}</div>
+<p class="tag">${esc(c.tag)}</p>${c.upd?`<p class="upd">${esc(c.upd)}</p>`:''}
+<div class="meta"><div><b>${cr(c.amt)}</b><small>raised so far</small></div><button class="fol ${on?'on':''}" data-id="${esc(c.id)}">${on?'✓ Following':'+ Follow'} · ${c.likes+(on?1:0)}</button></div></article>`}
+function render(){
+const q=st.q.toLowerCase(),r=L.filter(c=>(st.stage==='All'||c.stage===st.stage)&&(st.sec==='All'||c.sector===st.sec)&&(!st.seek||c.seek)&&(!q||(c.name+c.tag+c.city+c.sector).toLowerCase().includes(q)));
+$('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">No companies match these filters yet.</div>';
+$('s1').textContent=L.length;$('s2').textContent='₹'+Math.round(L.reduce((a,c)=>a+(+c.amt||0),0))+' Cr';$('s3').textContent=L.filter(c=>c.seek).length;
+$('rounds').innerHTML=[...L].filter(c=>c.amt>0).sort((a,b)=>b.amt-a.amt).slice(0,5).map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.sector)}</td><td><span class="b">${esc(c.stage)}</span></td><td><b>${cr(c.amt)}</b></td></tr>`).join('')}
+$('chips').innerHTML=STG.map(s=>`<button class="chip ${s==='All'?'on':''}" data-s="${s}">${s==='All'?'All stages':s}</button>`).join('');
+$('sec').innerHTML='<option value="All">All sectors</option>'+SECT.map(s=>`<option>${s}</option>`).join('');
+$('fsec').innerHTML=SECT.map(s=>`<option>${s}</option>`).join('');
+$('chips').onclick=e=>{const s=e.target.dataset.s;if(!s)return;st.stage=s;[...$('chips').children].forEach(b=>b.classList.toggle('on',b.dataset.s===s));render()};
+$('sec').onchange=e=>{st.sec=e.target.value;render()};
+$('q').oninput=e=>{st.q=e.target.value;render()};
+$('seek').onclick=e=>{st.seek=!st.seek;e.target.classList.toggle('on',st.seek);render()};
+$('grid').onclick=e=>{const b=e.target.closest('.fol');if(!b)return;const id=b.dataset.id;fol.has(id)?fol.delete(id):fol.add(id);render()};
+let store=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+$('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
+const o={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:g('name'),sector:g('sector'),city:g('city'),stage:g('stage'),amt:Math.max(0,+g('amt')||0),seek:f.get('seek')==='on',tag:g('tag'),upd:g('desc').slice(0,140),likes:0,isNew:true};
+L.unshift(o);try{if(store)Promise.resolve(store.doc(o.id).set(o)).catch(()=>{})}catch(x){}
+e.target.reset();st={stage:'All',sec:'All',q:'',seek:false};$('q').value='';$('sec').value='All';$('seek').classList.remove('on');[...$('chips').children].forEach(b=>b.classList.toggle('on',b.dataset.s==='All'));
+render();toast('🎉 '+o.name+' is now live on Launchly');$('discover').scrollIntoView()};
+render();
+(async()=>{try{if(typeof claude==='undefined')return;const db=await claude.use('db');if(!db)return;store=db.collection('startups');
+store.onSnapshot(s=>{const seen=new Set(L.map(x=>x.id));s.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.name&&!seen.has(v.id)){L.unshift({id:String(v.id),name:String(v.name),sector:String(v.sector||''),city:String(v.city||''),stage:String(v.stage||''),amt:+v.amt||0,seek:!!v.seek,tag:String(v.tag||''),upd:String(v.upd||''),likes:+v.likes||0,isNew:true});seen.add(v.id)}});render()})}catch(x){}})();
+</script></body></html>
