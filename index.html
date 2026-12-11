@@ -92,8 +92,8 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 </div></div>
 
 <section id="discover"><div class="wrap">
-<h2>Discover companies</h2><p class="lead">Browse by funding stage, sector or name. Sample listings are shown for demonstration.</p>
-<div class="bar"><input id="q" aria-label="Search companies" type="search" placeholder="Search companies, products, cities…"><select id="sec" aria-label="Filter by sector"></select><button class="chip" id="seek">Raising now</button></div>
+<h2>Discover companies</h2><p class="lead">Browse by funding stage, sector or name.</p>
+<p id="db-status" role="status" aria-live="polite">Connecting to database…</p><div class="bar"><input id="q" aria-label="Search companies" type="search" placeholder="Search companies, products, cities…"><select id="sec" aria-label="Filter by sector"></select><button class="chip" id="seek">Raising now</button></div>
 <div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
 </div></section>
@@ -107,7 +107,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 <div><span class="pill">For founders</span><h2 style="margin-top:14px;font-size:34px">Don’t have a launchpad? Build one here.</h2>
 <p class="lead">Preview your startup listing. This demo does not save or publish submissions permanently. Please use sample information only.</p>
 <ul class="perks"><li>📣 A public profile to market your product</li><li>💰 Show your funding status or tell investors you’re raising</li><li>🤝 Followers, updates and discovery by sector</li></ul></div>
-<form class="f" id="form">
+<form class="f" id="form"><fieldset disabled style="display:contents">
 <label>Startup name<input name="name" required maxlength="60" placeholder="e.g. AeroNimbus"></label>
 <label>Founder name (optional demo)<input name="founder" maxlength="60"></label>
 <label>Email (optional demo)<input name="email" type="email" placeholder="you@startup.com"></label>
@@ -119,25 +119,17 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 <label class="w">One-line pitch<input name="tag" required maxlength="90" placeholder="What does your product do?"></label>
 <label class="w">Tell us about your product<textarea name="desc" maxlength="400" placeholder="Problem, product, traction…"></textarea></label>
 <label class="w"><span><input type="checkbox" name="seek" style="width:auto;margin-right:8px">We’re currently raising funding</span></label>
-<button class="btn" type="submit">Preview startup listing</button>
-</form></div></section>
+<button class="btn" type="submit">Registration coming soon</button>
+</fieldset></form></div></section>
 </main>
-<footer><div class="wrap">© 2026 Launchly · Sample data is fictional and for demonstration only.</div></footer>
+<footer><div class="wrap">© 2026 Launchly · Funding information is supplied by listed companies.</div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SECT=['Healthtech','Aerospace','Fintech','Agritech','Cleantech','Edtech','SaaS','Consumer'];
 const STG=['All','Pre-seed','Seed','Series A','Series B+','Bootstrapped'];
-let L=[
-{id:'a1',name:'MediTrack Labs',sector:'Healthtech',city:'Delhi NCR',stage:'Seed',amt:4.2,seek:false,tag:'Cold-chain tracking for hospital equipment.',upd:'Pilot live across 12 hospitals this month.',likes:128},
-{id:'a2',name:'AeroNimbus',sector:'Aerospace',city:'Bengaluru',stage:'Pre-seed',amt:1.1,seek:true,tag:'Low-cost survey drones for infrastructure.',upd:'First flight test cleared; opening a seed round.',likes:96},
-{id:'a3',name:'KisanLink',sector:'Agritech',city:'Pune',stage:'Series A',amt:22,seek:false,tag:'Direct farm-to-retailer marketplace.',upd:'Crossed 40,000 farmers onboarded.',likes:214},
-{id:'a4',name:'PayLoom',sector:'Fintech',city:'Mumbai',stage:'Series B+',amt:85,seek:false,tag:'Payroll and instant salary advances for SMEs.',upd:'Launched in three new states.',likes:340},
-{id:'a5',name:'GreenGrid Energy',sector:'Cleantech',city:'Hyderabad',stage:'Seed',amt:6.5,seek:true,tag:'Rooftop solar plus storage for small factories.',upd:'Hiring 10 engineers; raising a bridge round.',likes:77},
-{id:'a6',name:'LearnLoop',sector:'Edtech',city:'Jaipur',stage:'Bootstrapped',amt:0,seek:true,tag:'Vernacular micro-courses for first-time learners.',upd:'10,000 learners with zero ad spend.',likes:54},
-{id:'a7',name:'StackPilot',sector:'SaaS',city:'Chennai',stage:'Series A',amt:30,seek:false,tag:'Cloud cost control for engineering teams.',upd:'Launched an AI cost-forecast feature.',likes:181},
-{id:'a8',name:'VitalWear',sector:'Healthtech',city:'Gurugram',stage:'Pre-seed',amt:0.8,seek:true,tag:'Low-cost wearable for remote patient monitoring.',upd:'Seeking pilot partners and angel investors.',likes:63}];
+let L=[];
 let st={stage:'All',sec:'All',q:'',seek:false},fol=new Set();
 const $=id=>document.getElementById(id);
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
@@ -146,7 +138,7 @@ function card(c){const h=hue(c.name),on=fol.has(c.id);
 return `<article class="card"><div class="top"><div class="av" style="background:linear-gradient(135deg,hsl(${h},70%,55%),hsl(${(h+40)%360},70%,45%))">${esc(c.name[0]||'?').toUpperCase()}</div><div><h3>${esc(c.name)}</h3><small>${esc(c.sector)} · ${esc(c.city)}</small></div></div>
 <div class="badges"><span class="b">${esc(c.stage)}</span>${c.seek?'<span class="b g">Raising now</span>':''}${c.isNew?'<span class="b n">New</span>':''}</div>
 <p class="tag">${esc(c.tag)}</p>${c.upd?`<p class="upd">${esc(c.upd)}</p>`:''}
-<div class="meta"><div><b>${cr(c.amt)}</b><small>raised so far</small></div><button class="fol ${on?'on':''}" data-id="${esc(c.id)}">${on?'✓ Following':'+ Follow'} · ${c.likes+(on?1:0)}</button></div></article>`}
+<div class="meta"><div><b>${cr(c.amt)}</b><small>raised so far</small></div><button class="fol ${on?'on':''}" data-id="${esc(c.id)}">Follow (coming soon)</button></div></article>`}
 function render(){
 const q=st.q.toLowerCase(),r=L.filter(c=>(st.stage==='All'||c.stage===st.stage)&&(st.sec==='All'||c.sector===st.sec)&&(!st.seek||c.seek)&&(!q||(c.name+c.tag+c.city+c.sector).toLowerCase().includes(q)));
 $('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">No companies match these filters yet.</div>';
@@ -159,7 +151,7 @@ $('chips').onclick=e=>{const s=e.target.dataset.s;if(!s)return;st.stage=s;[...$(
 $('sec').onchange=e=>{st.sec=e.target.value;render()};
 $('q').oninput=e=>{st.q=e.target.value;render()};
 $('seek').onclick=e=>{st.seek=!st.seek;e.target.classList.toggle('on',st.seek);render()};
-$('grid').onclick=e=>{const b=e.target.closest('.fol');if(!b)return;const id=b.dataset.id;fol.has(id)?fol.delete(id):fol.add(id);render()};
+$('grid').onclick=e=>{if(e.target.closest('.fol'))toast('Following will be available after account setup.');};
 const menu=document.querySelector('.nav-toggle'), nav=$('main-nav');
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
@@ -167,10 +159,19 @@ nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
-$('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
-const o={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:g('name'),sector:g('sector'),city:g('city'),stage:g('stage'),amt:Math.max(0,+g('amt')||0),seek:f.get('seek')==='on',tag:g('tag'),upd:g('desc').slice(0,140),likes:0,isNew:true};
-L.unshift(o);
-e.target.reset();st={stage:'All',sec:'All',q:'',seek:false};$('q').value='';$('sec').value='All';$('seek').classList.remove('on');[...$('chips').children].forEach(b=>b.classList.toggle('on',b.dataset.s==='All'));
-render();toast(o.name+' preview added for this session only');$('discover').scrollIntoView()};
-render();
+$('form').onsubmit=e=>{e.preventDefault();toast('Registration is not available yet.');};
+const endpoint='https://wixwoufvtslcytjpalkf.supabase.co';
+const publishableKey='sb_publishable_ep1DvbbL2n9iVgO1FcCPhA_eAd6a6Ee';
+async function loadStartups(){
+ const status=$('db-status');
+ try {
+  const response=await fetch(endpoint+'/rest/v1/startups?select=id,name,sector,city,stage,amount_raised,raising,tagline,description&order=created_at.desc',{headers:{apikey:publishableKey}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const rows=await response.json();
+  L=rows.map(c=>({id:String(c.id),name:String(c.name),sector:String(c.sector),city:String(c.city),stage:String(c.stage),amt:Number(c.amount_raised)||0,seek:c.raising===true,tag:String(c.tagline),upd:c.description||'',likes:0}));
+  status.textContent=L.length?'Showing published startup listings.':'Database connected. No published startups yet.';
+  render();
+ } catch(err){status.textContent='Unable to load startup listings. Please refresh to retry.';console.error('Startup loading failed:',err);}
+}
+render();loadStartups();
 </script></body></html>
