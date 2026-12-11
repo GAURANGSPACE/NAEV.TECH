@@ -70,11 +70,17 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:40;font-weight:600}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:820px){.links{display:none}.rg{grid-template-columns:1fr}.f{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:20px}}
+
+/* Responsive and accessible layout */
+.nav-toggle{display:none}.nav-actions{display:flex;align-items:center;gap:8px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}.card,.top>div:last-child,.f label,.rg>*{min-width:0;overflow-wrap:anywhere}.meta{gap:10px;flex-wrap:wrap}.btn,.chip,.fol,.nav-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn:focus-visible,.chip:focus-visible,.fol:focus-visible,a:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--brand);outline-offset:3px}.bar input,.bar select,.f input,.f select,.f textarea{min-width:0;font-size:16px}.f input[type=checkbox]{width:20px!important;height:20px;vertical-align:middle}.tbl{max-width:100%}#toast{width:max-content;max-width:calc(100% - 32px);text-align:center}.stat{min-width:0;overflow-wrap:anywhere}.nav-toggle{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;padding:0 12px;cursor:pointer}
+@media(max-width:820px){.nav-toggle{display:inline-flex}.nav{position:relative}.links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:white;border:1px solid var(--line);padding:8px 16px;box-shadow:0 8px 20px #14172b15}.links a{padding:12px;min-height:44px}.f{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.wrap{padding-inline:14px}.nav{gap:6px}.logo{font-size:17px;gap:5px}.logo i{width:26px;height:26px}.nav-actions{gap:5px}.nav-actions .btn{font-size:12px;padding:8px}.nav-toggle{font-size:12px;padding:0 8px}.hero{padding:36px 0 24px}h1{font-size:clamp(28px,8vw,36px)}.sub{font-size:15px}.cta .btn{width:100%}.stats{margin-top:24px;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:10px 5px}.stat b{font-size:17px}.stat small{font-size:11px}section{padding:30px 0}h2{font-size:24px}.bar input,.bar select{flex:1 1 100%;width:100%}.card{padding:16px}.f{padding:16px}.rg{gap:20px}.chips{gap:6px}.chip{padding:7px 11px}.tbl table{min-width:480px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="logo" href="#top"><i>🚀</i>Launchly</a>
-<nav class="links"><a href="#discover">Discover</a><a href="#funding">Funding</a><a href="#register">For founders</a></nav>
-<a class="btn" href="#register">Register startup</a></div></header>
+<nav class="links" id="main-nav" aria-label="Main navigation"><a href="#discover">Discover</a><a href="#funding">Funding</a><a href="#register">For founders</a></nav>
+<div class="nav-actions"><a class="btn" href="#register">Register startup</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button></div></div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -87,24 +93,24 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 
 <section id="discover"><div class="wrap">
 <h2>Discover companies</h2><p class="lead">Browse by funding stage, sector or name. Sample listings are shown for demonstration.</p>
-<div class="bar"><input id="q" type="search" placeholder="Search companies, products, cities…"><select id="sec"></select><button class="chip" id="seek">Raising now</button></div>
+<div class="bar"><input id="q" aria-label="Search companies" type="search" placeholder="Search companies, products, cities…"><select id="sec" aria-label="Filter by sector"></select><button class="chip" id="seek">Raising now</button></div>
 <div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
 </div></section>
 
 <section id="funding" style="padding-top:0"><div class="wrap">
 <h2>Latest funding rounds</h2><p class="lead">The biggest rounds on the platform right now.</p>
-<div class="tbl"><table><thead><tr><th>Company</th><th>Sector</th><th>Stage</th><th>Raised</th></tr></thead><tbody id="rounds"></tbody></table></div>
+<div class="tbl" tabindex="0" role="region" aria-label="Funding rounds, scroll horizontally for more columns"><table><thead><tr><th>Company</th><th>Sector</th><th>Stage</th><th>Raised</th></tr></thead><tbody id="rounds"></tbody></table></div>
 </div></section>
 
 <section class="reg" id="register"><div class="wrap rg">
 <div><span class="pill">For founders</span><h2 style="margin-top:14px;font-size:34px">Don’t have a launchpad? Build one here.</h2>
-<p class="lead">Register your startup for free and put your product in front of investors, customers and early supporters.</p>
+<p class="lead">Preview your startup listing. This demo does not save or publish submissions permanently. Please use sample information only.</p>
 <ul class="perks"><li>📣 A public profile to market your product</li><li>💰 Show your funding status or tell investors you’re raising</li><li>🤝 Followers, updates and discovery by sector</li></ul></div>
 <form class="f" id="form">
 <label>Startup name<input name="name" required maxlength="60" placeholder="e.g. AeroNimbus"></label>
-<label>Founder name<input name="founder" required maxlength="60"></label>
-<label>Email<input name="email" type="email" required placeholder="you@startup.com"></label>
+<label>Founder name (optional demo)<input name="founder" maxlength="60"></label>
+<label>Email (optional demo)<input name="email" type="email" placeholder="you@startup.com"></label>
 <label>Website<input name="site" placeholder="startup.com"></label>
 <label>Sector<select name="sector" id="fsec"></select></label>
 <label>City<input name="city" required maxlength="40" placeholder="e.g. Delhi NCR"></label>
@@ -113,11 +119,11 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 <label class="w">One-line pitch<input name="tag" required maxlength="90" placeholder="What does your product do?"></label>
 <label class="w">Tell us about your product<textarea name="desc" maxlength="400" placeholder="Problem, product, traction…"></textarea></label>
 <label class="w"><span><input type="checkbox" name="seek" style="width:auto;margin-right:8px">We’re currently raising funding</span></label>
-<button class="btn" type="submit">Register and go live</button>
+<button class="btn" type="submit">Preview startup listing</button>
 </form></div></section>
 </main>
 <footer><div class="wrap">© 2026 Launchly · Sample data is fictional and for demonstration only.</div></footer>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -154,14 +160,17 @@ $('sec').onchange=e=>{st.sec=e.target.value;render()};
 $('q').oninput=e=>{st.q=e.target.value;render()};
 $('seek').onclick=e=>{st.seek=!st.seek;e.target.classList.toggle('on',st.seek);render()};
 $('grid').onclick=e=>{const b=e.target.closest('.fol');if(!b)return;const id=b.dataset.id;fol.has(id)?fol.delete(id):fol.add(id);render()};
-let store=null;
+const menu=document.querySelector('.nav-toggle'), nav=$('main-nav');
+function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
+
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
 $('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
 const o={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:g('name'),sector:g('sector'),city:g('city'),stage:g('stage'),amt:Math.max(0,+g('amt')||0),seek:f.get('seek')==='on',tag:g('tag'),upd:g('desc').slice(0,140),likes:0,isNew:true};
-L.unshift(o);try{if(store)Promise.resolve(store.doc(o.id).set(o)).catch(()=>{})}catch(x){}
+L.unshift(o);
 e.target.reset();st={stage:'All',sec:'All',q:'',seek:false};$('q').value='';$('sec').value='All';$('seek').classList.remove('on');[...$('chips').children].forEach(b=>b.classList.toggle('on',b.dataset.s==='All'));
-render();toast('🎉 '+o.name+' is now live on Launchly');$('discover').scrollIntoView()};
+render();toast(o.name+' preview added for this session only');$('discover').scrollIntoView()};
 render();
-(async()=>{try{if(typeof claude==='undefined')return;const db=await claude.use('db');if(!db)return;store=db.collection('startups');
-store.onSnapshot(s=>{const seen=new Set(L.map(x=>x.id));s.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.name&&!seen.has(v.id)){L.unshift({id:String(v.id),name:String(v.name),sector:String(v.sector||''),city:String(v.city||''),stage:String(v.stage||''),amt:+v.amt||0,seek:!!v.seek,tag:String(v.tag||''),upd:String(v.upd||''),likes:+v.likes||0,isNew:true});seen.add(v.id)}});render()})}catch(x){}})();
 </script></body></html>
