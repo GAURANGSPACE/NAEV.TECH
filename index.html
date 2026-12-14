@@ -163,11 +163,12 @@ const form=$('form'), submit=form.querySelector('button[type=submit]');
 let widget=null;
 window.naevCaptchaReady=async()=>{try{const r=await fetch('/api/register');if(!r.ok)throw Error();const config=await r.json();widget=turnstile.render('#captcha',{sitekey:config.siteKey,callback:()=>{submit.disabled=false;},'expired-callback':()=>{submit.disabled=true;},'error-callback':()=>{submit.disabled=true;}});}catch(e){$('form-status').textContent='Registration is temporarily unavailable.';}};
 form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;const data=Object.fromEntries(new FormData(form));data.token=turnstile.getResponse(widget);$('form-status').textContent='Submitting…';try{const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Submission failed.');form.reset();$('form-status').textContent='Submission received. Your startup is pending review.';}catch(err){$('form-status').textContent=err.message||'Please try again.';}finally{turnstile.reset(widget);}};
-const endpoint='https://wixwoufvtslcytjpalkf.supabase.co';
-const publishableKey='sb_publishable_ep1DvbbL2n9iVgO1FcCPhA_eAd6a6Ee';
 async function loadStartups(){
  const status=$('db-status');
  try {
+  const cfg=await fetch('/api/config',{cache:'no-store'});
+  if(!cfg.ok)throw Error('Configuration unavailable');
+  const {supabaseUrl:endpoint,publishableKey}=await cfg.json();
   const response=await fetch(endpoint+'/rest/v1/startups?select=id,name,sector,city,stage,amount_raised,raising,tagline,description&order=created_at.desc',{headers:{apikey:publishableKey}});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const rows=await response.json();
