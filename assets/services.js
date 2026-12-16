@@ -1,4 +1,8 @@
-const byId=id=>document.getElementById(id);
-document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{byId('service').value=b.dataset.service;byId('enquiry').scrollIntoView();byId('goal').focus();}));
-byId('enquiry-form').addEventListener('submit',e=>{e.preventDefault();byId('result').value=['NAEV service enquiry','Service: '+byId('service').value,'Stage: '+byId('stage').value,'Desired outcome: '+byId('goal').value.trim(),'Please confirm scope, price and delivery terms.'].join('\n');byId('result-wrap').hidden=false;byId('copy').hidden=false;byId('feedback').textContent='Draft ready. Nothing has been sent.';});
-byId('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(byId('result').value);byId('feedback').textContent='Copied.';}catch{byId('result').select();byId('feedback').textContent='Select and copy the draft manually.';}});
+const $=id=>document.getElementById(id);
+const codes={'Funding research':'funding_research','Pitch deck review':'pitch_review','Competitor mini-report':'competitor_report','Pitch Studio':'pitch_studio','Intelligence Pro':'intelligence_pro','Digital Launch':'digital_launch'};
+let token='',widget,busy=false;
+const feedback=t=>$('feedback').textContent=t;
+const state=()=>{$('send').disabled=busy||!token;};
+document.querySelectorAll('.choose').forEach(b=>b.onclick=()=>{$('service').value=b.dataset.service;$('enquiry').scrollIntoView();$('name').focus();});
+(async()=>{try{const r=await fetch('/api/enquiry',{cache:'no-store'});if(!r.ok)throw Error();const c=await r.json();if(!window.turnstile)throw Error();widget=turnstile.render('#enquiry-captcha',{sitekey:c.siteKey,callback:t=>{token=t;state();},'expired-callback':()=>{token='';state();},'error-callback':()=>{token='';state();feedback('Verification unavailable. Refresh to retry.');}});}catch{feedback('Enquiries unavailable. Refresh to retry.');}})();
+$('enquiry-form').onsubmit=async e=>{e.preventDefault();if(busy||!token)return;busy=true;state();feedback('Sending…');try{const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('name').value,email:$('email').value,company:$('company').value,service:codes[$('service').value],requirements:$('goal').value,consent:$('consent').checked,token})});const d=await r.json();if(!r.ok)throw Error(d.error);e.target.reset();feedback('Enquiry received. NAEV will review your request.');}catch(err){feedback(err.message||'Unable to send. Retry.');}finally{busy=false;token='';state();turnstile.reset(widget);}};

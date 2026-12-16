@@ -20,12 +20,21 @@ module.exports = async (req,res)=>{
  const claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString());
  if(claims.sub!==user.id||claims.aal!=='aal2')return res.status(403).json({error:'MFA verification required.'});
  if(!sql)sql=postgres(ADMIN_DATABASE_URL,{ssl:{ca:[...tls.rootCertificates,supabaseCA],rejectUnauthorized:true},prepare:false,max:1,idle_timeout:10,connect_timeout:10});
+ if(req.method==='GET'&&req.query?.resource==='enquiries'){
+ const rows=await sql`select id,customer_name,email,company_name,service,requirements,estimated_value,status,created_at from public.service_enquiries order by created_at desc limit 100`;
+ const counts=await sql`select status,count(*)::int as count,coalesce(sum(estimated_value),0)::text as value from public.service_enquiries group by status`;
+ return res.status(200).json({rows,counts});}
  if(req.method==='GET'){
  const rows=await sql`select id,startup_name,founder_name,email,website,sector,city,stage,amount_raised,raising,tagline,description,status,created_at from public.startup_submissions order by created_at desc limit 100`;
  const counts=await sql`select status,count(*)::int as count from public.startup_submissions group by status`;
  return res.status(200).json({rows,counts});}
  if(!String(req.headers['content-type']).startsWith('application/json'))return res.status(415).json({error:'JSON required.'});
- const {id,action}=req.body||{};
+ const {id,action,status}=req.body||{};
+ if(action==='enquiry_status'){
+ if(typeof id!=='string'||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)||!['new','contacted','negotiating','converted','closed'].includes(status))return res.status(400).json({error:'Invalid enquiry update.'});
+ const result=await sql`update public.service_enquiries set status=${status} where id=${id}::uuid`;
+ if(!result.count)return res.status(404).json({error:'Enquiry not found.'});return res.status(200).json({ok:true});}
+
  if(typeof id!=='string'||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)||!['approve','reject'].includes(action))return res.status(400).json({error:'Invalid action.'});
  if(action==='approve')await sql`select public.approve_startup(${id}::uuid)`;
  else {const result=await sql`update public.startup_submissions set status='rejected' where id=${id}::uuid and status='pending'`;if(!result.count)return res.status(409).json({error:'Submission no longer pending.'});}
