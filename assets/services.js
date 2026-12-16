@@ -1,0 +1,4 @@
+const byId=id=>document.getElementById(id);
+document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{byId('service').value=b.dataset.service;byId('enquiry').scrollIntoView();byId('goal').focus();}));
+byId('enquiry-form').addEventListener('submit',e=>{e.preventDefault();byId('result').value=['NAEV service enquiry','Service: '+byId('service').value,'Stage: '+byId('stage').value,'Desired outcome: '+byId('goal').value.trim(),'Please confirm scope, price and delivery terms.'].join('\n');byId('result-wrap').hidden=false;byId('copy').hidden=false;byId('feedback').textContent='Draft ready. Nothing has been sent.';});
+byId('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(byId('result').value);byId('feedback').textContent='Copied.';}catch{byId('result').select();byId('feedback').textContent='Select and copy the draft manually.';}});

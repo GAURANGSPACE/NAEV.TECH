@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy and terms | NAEV</title><link rel="icon" href="/assets/symbol.png"><style>
+:root{color-scheme:light;--bg:#f7f8fc;--card:#fff;--ink:#14172b;--mut:#626a85;--line:#e6e9f3;--brand:#4f46e5;--brand2:#7c3aed;--soft:#eef0ff;--ok:#0f9f6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(255,255,255,.92);z-index:30}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.links{display:flex;gap:22px;color:var(--mut);font-weight:600}
+.links a:hover{color:var(--brand)}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line);box-shadow:none}
+.hero{padding:64px 0 36px;text-align:center;background:radial-gradient(900px 340px at 50% -80px,#e4e6ff,transparent)}
+.pill{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:18px auto 14px;max-width:760px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:600px;margin:0 auto 26px;font-size:17px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:640px;margin:40px auto 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat small{color:var(--mut)}
+section{padding:44px 0}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}.lead{color:var(--mut);margin:0 0 22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.bar input,.bar select,.f input,.f select,.f textarea{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.bar input{flex:1 1 220px;width:auto}.bar select{width:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid #c7c9ff;border-color:var(--brand)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:99px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 8px rgba(20,23,43,.04);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 12px 28px rgba(20,23,43,.09);transform:translateY(-2px)}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;flex:none}
+.top h3{margin:0;font-size:17px}.top small{color:var(--mut)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.b{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--brand)}
+.b.g{background:#e2f7ee;color:var(--ok)}.b.o{background:#fff1dc;color:#b45309}.b.n{background:#ffe4ec;color:#be185d}
+.tag{margin:0;font-weight:600}.upd{margin:0;color:var(--mut);font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.meta b{font-size:18px}.meta small{display:block;color:var(--mut);font-size:12px}
+.fol{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.fol.on{background:var(--soft);color:var(--brand);border-color:#c7c9ff}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:13px;font-weight:700;background:#fafbff}tr:last-child td{border:0}
+.reg{background:linear-gradient(135deg,#eef0ff,#f5eeff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
+.perks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.perks li{background:#fff;border-radius:12px;padding:12px 16px;border:1px solid var(--line);font-weight:600}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 12px 30px rgba(79,70,229,.08)}
+.f label{font-size:13px;font-weight:700;display:grid;gap:6px}.f .w{grid-column:1/-1}.f textarea{min-height:90px;resize:vertical}
+.f .btn{grid-column:1/-1;padding:13px}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:40;font-weight:600}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.links{display:none}.rg{grid-template-columns:1fr}.f{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:20px}}
+
+/* Responsive and accessible layout */
+.nav-toggle{display:none}.nav-actions{display:flex;align-items:center;gap:8px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}.card,.top>div:last-child,.f label,.rg>*{min-width:0;overflow-wrap:anywhere}.meta{gap:10px;flex-wrap:wrap}.btn,.chip,.fol,.nav-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn:focus-visible,.chip:focus-visible,.fol:focus-visible,a:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--brand);outline-offset:3px}.bar input,.bar select,.f input,.f select,.f textarea{min-width:0;font-size:16px}.f input[type=checkbox]{width:20px!important;height:20px;vertical-align:middle}.tbl{max-width:100%}#toast{width:max-content;max-width:calc(100% - 32px);text-align:center}.stat{min-width:0;overflow-wrap:anywhere}.nav-toggle{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;padding:0 12px;cursor:pointer}
+@media(max-width:820px){.nav-toggle{display:inline-flex}.nav{position:relative}.links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:white;border:1px solid var(--line);padding:8px 16px;box-shadow:0 8px 20px #14172b15}.links a{padding:12px;min-height:44px}.f{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.wrap{padding-inline:14px}.nav{gap:6px}.logo{font-size:17px;gap:5px}.logo i{width:26px;height:26px}.nav-actions{gap:5px}.nav-actions .btn{font-size:12px;padding:8px}.nav-toggle{font-size:12px;padding:0 8px}.hero{padding:36px 0 24px}h1{font-size:clamp(28px,8vw,36px)}.sub{font-size:15px}.cta .btn{width:100%}.stats{margin-top:24px;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:10px 5px}.stat b{font-size:17px}.stat small{font-size:11px}section{padding:30px 0}h2{font-size:24px}.bar input,.bar select{flex:1 1 100%;width:100%}.card{padding:16px}.f{padding:16px}.rg{gap:20px}.chips{gap:6px}.chip{padding:7px 11px}.tbl table{min-width:480px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+.nav-toggle{display:none}@media(max-width:820px){.nav-toggle{display:inline-flex}} #captcha{min-width:0} #form-status{margin:0;overflow-wrap:anywhere} button:disabled{opacity:.6;cursor:not-allowed}
+.offer{max-width:1120px;margin:auto;padding:32px 20px}.offer h1{margin:16px 0;font-size:clamp(30px,5vw,48px)}.offer h3{margin:0}.offer .card{gap:10px}.price{font-size:28px;font-weight:800}.offer .card .btn{margin-top:auto}.offer .f{max-width:760px}.notice{border-left:3px solid var(--brand);padding:12px 16px;background:white}.offer [hidden]{display:none!important}.offer textarea{width:100%}.offer .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}</style></head><body><header><div class="wrap nav"><a href="/" aria-label="NAEV home"><img src="/assets/logo.png" alt="NAEV" style="width:170px;max-width:45vw;vertical-align:middle"></a><a class="btn ghost" href="/">Home</a></div></header><main class="offer"><h1>Privacy &amp; service terms</h1><p class="notice">Draft for founder review. Not a final compliance notice. Paid orders are not enabled.</p><article class="card"><h2>Privacy</h2><p>Startup registration collects founder contact information and business details for moderation. Approved company information is published; founder name and email fields are not intended for publication. Do not include private information in public-facing descriptions.</p><p>The service enquiry builder runs in your browser and does not submit its contents. Hosting, database, authentication and CAPTCHA providers process information needed to operate the website. Final retention periods, contact details, provider disclosures and applicable rights procedures must be confirmed before commercial launch.</p><h2>Service terms</h2><p>Basic listings are free and subject to review. Funding figures are supplied by companies and are not independently verified. Research and pitch support do not guarantee investment, customers or business results.</p><p>Proposed paid services require a written scope, price, delivery schedule, revision allowance and cancellation/refund agreement before payment. No payment is requested on this preview.</p><h2>Before launch</h2><p>The operator identity, business contact and grievance channel, applicable tax treatment and final privacy and refund terms require founder confirmation.</p></article></main><footer><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/policies.html">Privacy &amp; terms</a></footer></body></html>
