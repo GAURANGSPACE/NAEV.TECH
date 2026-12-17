@@ -1,0 +1,18 @@
+/* Shared navigation for every NAEV customer tool. */
+.tool-header .tool-nav-wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:64px;padding-block:8px;}
+.tool-header .tool-brand{display:flex;align-items:center;}
+.tool-header .tool-brand img{width:160px;max-width:42vw;height:auto;display:block;}
+.tool-header .tool-links{display:flex;justify-content:center;gap:6px;min-width:0;}
+.tool-header .tool-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:700;text-align:center;line-height:1.25;}
+.tool-header .tool-links a:hover{color:var(--brand);background:var(--soft);}
+.tool-header .tool-links a[aria-current="page"]{color:var(--brand);background:var(--soft);border-color:var(--brand);}
+.tool-header .tool-home{justify-self:end;}
+@media(max-width:660px){
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 134px);}
+  .tool-header .tool-nav-wrap{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding-block:8px;}
+  .tool-header .tool-brand{grid-column:1;grid-row:1;}
+  .tool-header .tool-home{grid-column:2;grid-row:1;padding:8px 12px;}
+  .tool-header .tool-links{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+  .tool-header .tool-links a{padding:7px 4px;font-size:13px;}
+  .tool-header .tool-brand img{width:140px;}
+}
