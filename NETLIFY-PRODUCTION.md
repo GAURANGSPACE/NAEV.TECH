@@ -1,0 +1,8 @@
+# NAEV 4.6 production preparation
+Create a new branch naev-v4.6-production from the fully tested naev-v4.1-testing branch, and upload this patch to the new branch only. Keep the existing Netlify test project unchanged. Do not merge into main yet.
+
+Import the new branch into a separate, private Netlify project. Disable PR previews and other branch deploys for that production project; do not run untrusted builds or agents with access to production secrets. Keep the existing netlify.toml build setup. Do not change DNS yet.
+
+Set NAEV_ENV=production for this new project, not the testing project. Add the seven matching production values for SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, DATABASE_URL, ADMIN_DATABASE_URL, ADMIN_USER_ID, TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY. The app validates project identity, database usernames, pooler, admin ID and rejects dummy CAPTCHA keys. Store database URLs and secret key as secrets; never put them in GitHub. Optionally set NAEV_PREFLIGHT_HOST to exactly the new project's assigned *.netlify.app hostname (no scheme or path).
+
+Before DNS changes, verify the private project's /api/config returns production and its production Supabase URL. Test authenticated admin read access on the assigned host. All public submissions are blocked on the assigned host: the preflight host allows only GET /api/config and GET /api/admin. The normal admin authentication and MFA checks still apply. Only the canonical naev.tech and www.naev.tech hostnames may run production write endpoints. After cutover and legal/payment readiness, complete real-CAPTCHA registration, enquiry and admin tests using dummy submissions on the canonical domain. Remove the optional preflight variable when done.
